@@ -32,6 +32,7 @@ $GLOBALS['TYPO3_CONF_VARS']['BE']['customPermOptions']['tx_cheddi_models'] = [
         'IonosQwen38' => [$cheddiLll.'modelIonosQwen38', 'tx-cheddi', $cheddiLll.'modelChatDescription'],
         'ClaudeHaiku55' => [$cheddiLll.'modelClaudeHaiku55', 'tx-cheddi', $cheddiLll.'modelChatDescription'],
         'ClaudeSonnet55' => [$cheddiLll.'modelClaudeSonnet55', 'tx-cheddi', $cheddiLll.'modelChatDescription'],
+        \AutoDudes\Cheddi\Enumeration\CheddiPermissionEnumeration::BYOM_MODELS => [$cheddiLll.'modelByom', 'tx-cheddi', $cheddiLll.'modelChatDescription'],
     ],
 ];
 

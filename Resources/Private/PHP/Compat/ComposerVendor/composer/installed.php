@@ -3,7 +3,7 @@
         'name' => 'autodudes/cheddi-classic-compat',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '4571a482125195289f152c4c2b9a995c68e52863',
+        'reference' => 'c89ac00165c9b3107bbb449a305627f503901d7b',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'autodudes/cheddi-classic-compat' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '4571a482125195289f152c4c2b9a995c68e52863',
+            'reference' => 'c89ac00165c9b3107bbb449a305627f503901d7b',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

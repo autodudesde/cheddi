@@ -18,6 +18,7 @@ use AutoDudes\AiSuite\Domain\Model\Dto\ProvenanceContext;
 use AutoDudes\AiSuite\Exception\FetchedContentFailedException;
 use AutoDudes\AiSuite\Factory\SettingsFactory;
 use AutoDudes\AiSuite\Service\BackendUserService;
+use AutoDudes\AiSuite\Service\ByomModelService;
 use AutoDudes\AiSuite\Service\MetadataService;
 use AutoDudes\AiSuite\Service\ModelService;
 use AutoDudes\AiSuite\Service\ProvenanceCaptureService;
@@ -50,6 +51,7 @@ class OpenItemFixService
         private readonly SendRequestService $sendRequestService,
         private readonly MetadataService $metadataService,
         private readonly ModelService $modelService,
+        private readonly ByomModelService $byomModelService,
         private readonly SettingsFactory $settingsFactory,
         private readonly GdprModelPolicy $gdprModelPolicy,
         private readonly ChatGuidelinesService $guidelines,
@@ -97,8 +99,10 @@ class OpenItemFixService
 
         $answer = $this->sendRequestService->sendDataRequest(self::ENDPOINT, [
             'kind' => $target->kind,
-            'model' => $model,
-            'keys' => OpenItemFixTarget::KIND_TEXT === $target->kind ? $this->modelService->fetchKeysByModel($extConf, [$model]) : [],
+            'model' => (string) ($this->byomModelService->toServerModels([$model])[0] ?? $model),
+            'keys' => OpenItemFixTarget::KIND_TEXT === $target->kind
+                ? $this->modelService->fetchKeysByModel($extConf, $this->byomModelService->withoutByom([$model])) + $this->byomModelService->credentials([$model], $target->pageUid)
+                : [],
             'gdprOnly' => $this->gdprModelPolicy->isForced($extConf) ? '1' : '0',
             'table' => $target->table,
             'field' => $target->field,
@@ -117,7 +121,7 @@ class OpenItemFixService
 
         return [
             'suggestion' => (string) ($data['suggestion'] ?? ''),
-            'model' => (string) ($data['model'] ?? $model),
+            'model' => $model,
             'base' => $this->currentValue($target),
             'usage' => is_array($data['usage'] ?? null) ? $data['usage'] : [],
         ];

@@ -30,6 +30,134 @@
 				<source>Reload the backend to start working with ChEddi.</source>
 				<target>Lade das Backend neu, um mit ChEddi zu arbeiten.</target>
 			</trans-unit>
+			<trans-unit id="cheddi.onboarding.label">
+				<source>ChEddi</source>
+				<target>ChEddi</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.title">
+				<source>Activate ChEddi for your users?</source>
+				<target>ChEddi für deine Benutzer aktivieren?</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.description">
+				<source>ChEddi is the chat assistant on every backend page. Users say what they need, and ChEddi works on the records with their permissions.</source>
+				<target>ChEddi ist der Chat-Assistent auf jeder Backend-Seite. Die Benutzer sagen, was sie brauchen, und ChEddi arbeitet mit ihren Rechten an den Datensätzen.</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.question.enabled">
+				<source>Activate ChEddi for the user group</source>
+				<target>ChEddi für die Benutzergruppe aktivieren</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.question.enabled.description">
+				<source>Switched off, the user group loses all ChEddi permissions.</source>
+				<target>Ausgeschaltet verliert die Benutzergruppe alle ChEddi-Rechte.</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.question.region">
+				<source>Which models may ChEddi use?</source>
+				<target>Welche Modelle darf ChEddi nutzen?</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.option.eu">
+				<source>Only within the EU</source>
+				<target>Nur in der EU</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.option.eu.description">
+				<source>Only GDPR-compliant chat models, also when the AI Suite allows all models.</source>
+				<target>Nur DSGVO-konforme Chat-Modelle, auch wenn die AI Suite alle Modelle erlaubt.</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.option.all">
+				<source>All models</source>
+				<target>Alle Modelle</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.option.all.description">
+				<source>Also chat models outside the EU.</source>
+				<target>Auch Chat-Modelle außerhalb der EU.</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.option.all.locked">
+				<source>The AI Suite processes content only within the EU; this applies to ChEddi as well.</source>
+				<target>Die AI Suite verarbeitet Inhalte nur in der EU; das gilt auch für ChEddi.</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.question.writeMode">
+				<source>How should ChEddi save changes?</source>
+				<target>Wie soll ChEddi Änderungen speichern?</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.option.workspace">
+				<source>As a draft first</source>
+				<target>Erst als Entwurf</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.option.workspace.description">
+				<source>Users publish or discard the changes from the chat.</source>
+				<target>Die Benutzer veröffentlichen oder verwerfen die Änderungen aus dem Chat heraus.</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.option.live">
+				<source>Live right away</source>
+				<target>Direkt live</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.option.live.description">
+				<source>Changes are visible on the website immediately.</source>
+				<target>Änderungen sind sofort auf der Website sichtbar.</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.question.features">
+				<source>ChEddi features</source>
+				<target>ChEddi-Funktionen</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.question.features.description">
+				<source>Independent of the AI Suite features: a user group may translate in the AI Suite and not in the chat, or the other way round.</source>
+				<target>Unabhängig von den AI Suite-Funktionen: Eine Benutzergruppe darf in der AI Suite übersetzen und im Chat nicht, oder umgekehrt.</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.question.models">
+				<source>Chat models</source>
+				<target>Chat-Modelle</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.note.groupMissing">
+				<source>There is no user group yet. Create one in the users step first; until then only the models and write mode are saved here.</source>
+				<target>Es gibt noch keine Benutzergruppe. Leg zuerst im Schritt Benutzer eine an; bis dahin werden hier nur Modelle und Schreibmodus gespeichert.</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.error.groupMissing">
+				<source>Create a user group in the users step first.</source>
+				<target>Leg zuerst im Schritt Benutzer eine Benutzergruppe an.</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.summary.on">
+				<source>Active for "%s"</source>
+				<target>Aktiviert für „%s“</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.summary.off">
+				<source>Not activated</source>
+				<target>Nicht aktiviert</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.question.preset">
+				<source>What may the user group do in ChEddi?</source>
+				<target>Was darf die Benutzergruppe in ChEddi?</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.preset.full">
+				<source>Everything</source>
+				<target>Alles</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.preset.full.description">
+				<source>Every ChEddi feature and every chat model you may use.</source>
+				<target>Jede ChEddi-Funktion und jedes Chat-Modell, das du nutzen darfst.</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.preset.custom">
+				<source>Custom</source>
+				<target>Eigene Auswahl</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.preset.custom.description">
+				<source>You pick the ChEddi features and chat models yourself. Uploading files and reading rendered pages are not preselected.</source>
+				<target>Du wählst ChEddi-Funktionen und Chat-Modelle selbst aus. Das Hochladen von Dateien und das Lesen gerenderter Seiten sind nicht vorbelegt.</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.section.custom">
+				<source>Your selection</source>
+				<target>Deine Auswahl</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.question.models.description">
+				<source>Which chat models the user group may choose.</source>
+				<target>Welche Chat-Modelle die Benutzergruppe wählen darf.</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.question.models.eu">
+				<source>Which chat models the user group may choose. ChEddi processes content only within the EU, so models that are not GDPR-compliant cannot be selected.</source>
+				<target>Welche Chat-Modelle die Benutzergruppe wählen darf. ChEddi verarbeitet Inhalte nur in der EU, darum sind Modelle, die nicht DSGVO-konform sind, nicht auswählbar.</target>
+			</trans-unit>
+			<trans-unit id="cheddi.onboarding.model.notGdpr">
+				<source>Not GDPR-compliant</source>
+				<target>Nicht DSGVO-konform</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

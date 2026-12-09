@@ -21,7 +21,7 @@
     "docs": "https://www.autodudes.de/en/documentation/cheddi",
     "security": "https://github.com/autodudesde/cheddi/security/policy"
   },
-  "version": "0.6.1",
+  "version": "0.7.0",
   "keywords": [
     "TYPO3 CMS",
     "backend",
@@ -34,8 +34,8 @@
   ],
   "require": {
     "php": "^8.1",
-    "autodudes/ai-suite": "^12.26.0 || ^13.20.0 || ^14.8.0",
-    "autodudes/ai-suite-mcp": "^0.13.1",
+    "autodudes/ai-suite": "^12.28.0 || ^13.22.0 || ^14.10.0",
+    "autodudes/ai-suite-mcp": "^0.14.0",
     "typo3/cms-core": "^12.4.11 || ^13.4.1 || ^14.3.0",
     "typo3/cms-workspaces": "^12.4.11 || ^13.4.1 || ^14.3.0",
     "typo3/cms-reports": "^12.4.11 || ^13.4.1 || ^14.3.0",

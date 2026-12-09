@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use AutoDudes\AiSuite\Events\AuditFindingActionsEvent;
+use AutoDudes\AiSuite\Events\CollectOnboardingStepsEvent;
 use AutoDudes\AiSuite\Events\CollectUsageStatisticsEvent;
 use AutoDudes\AiSuiteMcp\Compat\ClassicModeBundle;
 use AutoDudes\Cheddi\Command\AutoDeleteChatSessionsCommand;
@@ -26,6 +27,7 @@ use AutoDudes\Cheddi\Mcp\Tool\OfferWorkflowManagerTool;
 use AutoDudes\Cheddi\Mcp\Tool\ReadAttachmentTextTool;
 use AutoDudes\Cheddi\Mcp\Tool\ReadWebPageTool;
 use AutoDudes\Cheddi\Mcp\Tool\SearchWebTool;
+use AutoDudes\Cheddi\Onboarding\CheddiOnboardingStep;
 use AutoDudes\Cheddi\Service\Chat\ToolBridge;
 use AutoDudes\Cheddi\Service\Chat\UploadedFileWriter;
 use AutoDudes\Cheddi\Upgrades\CheddiPermissionsUpgradeWizard;
@@ -107,6 +109,13 @@ return static function (ContainerConfigurator $configurator): void {
             'command' => AutoDeleteChatSessionsCommand::NAME,
             'description' => 'Soft-/hard-delete expired chat sessions.',
             'schedulable' => true,
+        ])
+    ;
+
+    $services->set(CheddiOnboardingStep::class)
+        ->tag('event.listener', [
+            'identifier' => 'cheddi/onboarding',
+            'event' => CollectOnboardingStepsEvent::class,
         ])
     ;
 };

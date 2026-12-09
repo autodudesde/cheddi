@@ -23,12 +23,12 @@ use TYPO3\CMS\Core\SingletonInterface;
 
 class ChatServerCapabilityService implements SingletonInterface
 {
-    private const CACHE_PREFIX = 'cheddi_capabilities_';
+    private const CACHE_PREFIX = 'cheddi_capabilities_v2_';
 
     private const LIFETIME_SECONDS = 900;
 
     /**
-     * @var array{rates: array<string, int>, visionRates: array<string, int>, visionGdprModels: list<string>, byok: bool, apiKeyConfigKey: array<string, string>, webSearchApiKeyConfigKey: string, nativeWebSearchModels: list<string>, gdprWebSearchProvider: string, gdprWebSearchCountries: list<string>, gdprWebSearchApiKeyConfigKey: string}
+     * @var array{rates: array<string, int>, visionRates: array<string, int>, visionGdprModels: list<string>, byok: bool, apiKeyConfigKey: array<string, string>, webSearchApiKeyConfigKey: string, nativeWebSearchModels: list<string>, gdprWebSearchProvider: string, gdprWebSearchCountries: list<string>, gdprWebSearchApiKeyConfigKey: string, byomBookings: list<array<string, mixed>>}
      */
     private const NEUTRAL_DEFAULTS = [
         'rates' => [],
@@ -41,10 +41,11 @@ class ChatServerCapabilityService implements SingletonInterface
         'gdprWebSearchProvider' => '',
         'gdprWebSearchCountries' => [],
         'gdprWebSearchApiKeyConfigKey' => '',
+        'byomBookings' => [],
     ];
 
     /**
-     * @var null|array{rates: array<string, int>, visionRates: array<string, int>, visionGdprModels: list<string>, byok: bool, apiKeyConfigKey: array<string, string>, webSearchApiKeyConfigKey: string, nativeWebSearchModels: list<string>, gdprWebSearchProvider: string, gdprWebSearchCountries: list<string>, gdprWebSearchApiKeyConfigKey: string}
+     * @var null|array{rates: array<string, int>, visionRates: array<string, int>, visionGdprModels: list<string>, byok: bool, apiKeyConfigKey: array<string, string>, webSearchApiKeyConfigKey: string, nativeWebSearchModels: list<string>, gdprWebSearchProvider: string, gdprWebSearchCountries: list<string>, gdprWebSearchApiKeyConfigKey: string, byomBookings: list<array<string, mixed>>}
      */
     private ?array $capabilities = null;
 
@@ -57,7 +58,7 @@ class ChatServerCapabilityService implements SingletonInterface
     ) {}
 
     /**
-     * @return array{rates: array<string, int>, visionRates: array<string, int>, visionGdprModels: list<string>, byok: bool, apiKeyConfigKey: array<string, string>, webSearchApiKeyConfigKey: string, nativeWebSearchModels: list<string>, gdprWebSearchProvider: string, gdprWebSearchCountries: list<string>, gdprWebSearchApiKeyConfigKey: string}
+     * @return array{rates: array<string, int>, visionRates: array<string, int>, visionGdprModels: list<string>, byok: bool, apiKeyConfigKey: array<string, string>, webSearchApiKeyConfigKey: string, nativeWebSearchModels: list<string>, gdprWebSearchProvider: string, gdprWebSearchCountries: list<string>, gdprWebSearchApiKeyConfigKey: string, byomBookings: list<array<string, mixed>>}
      */
     public function get(): array
     {
@@ -87,7 +88,7 @@ class ChatServerCapabilityService implements SingletonInterface
     }
 
     /**
-     * @return null|array{rates: array<string, int>, visionRates: array<string, int>, visionGdprModels: list<string>, byok: bool, apiKeyConfigKey: array<string, string>, webSearchApiKeyConfigKey: string, nativeWebSearchModels: list<string>, gdprWebSearchProvider: string, gdprWebSearchCountries: list<string>, gdprWebSearchApiKeyConfigKey: string}
+     * @return null|array{rates: array<string, int>, visionRates: array<string, int>, visionGdprModels: list<string>, byok: bool, apiKeyConfigKey: array<string, string>, webSearchApiKeyConfigKey: string, nativeWebSearchModels: list<string>, gdprWebSearchProvider: string, gdprWebSearchCountries: list<string>, gdprWebSearchApiKeyConfigKey: string, byomBookings: list<array<string, mixed>>}
      */
     private function ask(): ?array
     {
@@ -115,6 +116,7 @@ class ChatServerCapabilityService implements SingletonInterface
                     'is_string',
                 )),
                 'gdprWebSearchApiKeyConfigKey' => (string) ($data['gdprWebSearchApiKeyConfigKey'] ?? ''),
+                'byomBookings' => array_values(array_filter(is_array($data['byomBookings'] ?? null) ? $data['byomBookings'] : [], 'is_array')),
             ];
         } catch (\Throwable $e) {
             $this->logger->warning('ChEddi: could not fetch chat server capabilities', [

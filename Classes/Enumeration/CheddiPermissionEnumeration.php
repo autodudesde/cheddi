@@ -33,6 +33,8 @@ final class CheddiPermissionEnumeration
     public const OPEN_ITEM_RULES = self::FEATURES.':enable_cheddi_open_item_rules';
 
     public const CHAT_MODELS = ['OpenAiLuna', 'IonosQwen35', 'IonosQwen38', 'ClaudeHaiku55', 'ClaudeSonnet55'];
+    public const BYOM_MODELS = 'Byom';
+    public const MODEL_PERMISSIONS = [...self::CHAT_MODELS, self::BYOM_MODELS];
 
     public static function model(string $model): string
     {

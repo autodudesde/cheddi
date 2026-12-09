@@ -46,6 +46,7 @@
             <trans-unit id="cheddi.error.featureDisabled"><source>The chat is not enabled for your backend group. Please ask an administrator.</source></trans-unit>
             <trans-unit id="cheddi.error.badRequest"><source>ChEddi sent an incomplete request. Please reload the backend and try the action again.</source></trans-unit>
             <trans-unit id="cheddi.error.gdprModelBlocked"><source>Only the GDPR-compliant model is allowed in this system. Please select the GDPR model.</source></trans-unit>
+            <trans-unit id="cheddi.error.byomUnavailable"><source>Your own AI model cannot be used right now. Pick another model or ask an administrator to check the model and its booking.</source></trans-unit>
             <trans-unit id="cheddi.error.chatUnavailableForPlan"><source>ChEddi is not yet available for your plan. Please contact your provider.</source></trans-unit>
             <trans-unit id="cheddi.error.missingAiModelApiKey"><source>Your plan runs on your own provider keys, and the key for this model is missing. Please add it in the extension configuration under "Bring Your Own Keys".</source></trans-unit>
             <trans-unit id="cheddi.error.chatRequestMalformed"><source>ChEddi built an invalid request for this model. That is an error on our side, not a model outage, and it is not charged. Please report it to us.</source></trans-unit>

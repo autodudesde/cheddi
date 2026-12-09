@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace AutoDudes\Cheddi\Service\Chat;
 
 use AutoDudes\AiSuite\Factory\SettingsFactory;
+use AutoDudes\AiSuite\Service\ByomModelService;
 use AutoDudes\AiSuite\Service\ModelService;
 use AutoDudes\AiSuite\Service\SecurityAdvisoryStore;
 use AutoDudes\AiSuite\Service\SystemDomainResolver;
@@ -46,6 +47,7 @@ class ChatRequestService
         protected readonly ModelService $modelService,
         protected readonly SystemDomainResolver $systemDomainResolver,
         protected readonly SecurityAdvisoryStore $securityAdvisoryStore,
+        protected readonly ByomModelService $byomModelService,
     ) {}
 
     /**
@@ -78,11 +80,12 @@ class ChatRequestService
                 'X-AiSuite-Source' => 'chat',
             ],
             'form_params' => array_merge($this->instanceIdentity(), [
-                'model' => $model,
+                'model' => (string) ($this->byomModelService->toServerModels([$model])[0] ?? $model),
                 'messages' => json_encode($messages),
                 'tools' => json_encode($tools),
                 'systemContext' => $systemContext,
-                'keys' => $this->modelService->fetchKeysByModel($extConf, [$model]),
+                'keys' => $this->modelService->fetchKeysByModel($extConf, $this->byomModelService->withoutByom([$model]))
+                    + $this->byomModelService->credentials([$model]),
                 'request_system_domain' => $this->systemDomainResolver->resolve(),
                 'typo3_version' => GeneralUtility::makeInstance(Typo3Version::class)->getMajorVersion(),
                 'ext_version' => ExtensionManagementUtility::getExtensionVersion('ai_suite'),

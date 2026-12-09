@@ -150,7 +150,8 @@ dependencies and Composer pulls them in for you.
   modals instead of closing.
 - 🔑 **Bring your own keys**: on BYOK tariffs the turn runs on the provider keys stored under
   *Bring your own keys* in the AI Suite extension configuration, and models without a stored
-  key never appear in the picker. On credit tariffs every turn costs credits.
+  key never appear in the picker. On credit tariffs every turn costs credits, except a turn on an
+  own model (BYOM, see *Installation*).
 - 🔒 **Markdown rendered safely**: assistant Markdown is rendered with `marked` and
   sanitised with `DOMPurify` (both vendored locally) before it ever touches `innerHTML`.
 - 🧹 **Self-cleaning**: a scheduler command soft-deletes idle sessions and hard-deletes
@@ -162,7 +163,8 @@ These are deliberate design decisions, not bugs, and worth knowing before you de
 
 - **Every turn goes through the AI Suite Server.** ChEddi never calls a model provider
   directly, so the server has to be reachable even on BYOK tariffs, where it forwards the
-  request using your own keys.
+  request using your own keys, and for an own model (BYOM) with the credentials stored in its AI
+  Suite record.
 - **The model never sees an image.** Messages travel to the server as plain strings, so an
   attached image is a file ChEddi can place, not a picture the model can look at; alternative text
   comes from `generateFileMetadata`. Documents (PDF, Word, spreadsheets, plain text) *are* read,
@@ -201,8 +203,8 @@ These are deliberate design decisions, not bugs, and worth knowing before you de
 |---|---|---|
 | TYPO3 CMS | `12.4.11` to `14.3.x` | Backend extension for TYPO3 v12, v13 and v14 |
 | PHP | `^8.1` | |
-| `autodudes/ai-suite` | `^12.26.0 \|\| ^13.20.0 \|\| ^14.8.0` | The shared services (requests, settings, models, workspace context, localization, CSV export, prompt templates) and the backend-group permission model |
-| `autodudes/ai-suite-mcp` | `^0.13` | Provides the tools, their permission checks and the settings ChEddi may tighten for the chat |
+| `autodudes/ai-suite` | `^12.28.0 \|\| ^13.22.0 \|\| ^14.10.0` | The shared services (requests, settings, models, workspace context, localization, CSV export, prompt templates) and the backend-group permission model |
+| `autodudes/ai-suite-mcp` | `^0.14.0` | Provides the tools, their permission checks and the settings ChEddi may tighten for the chat |
 | `typo3/cms-workspaces` | `^12.4.11 \|\| ^13.4.1 \|\| ^14.3.0` | Required; the default `workspace` write mode routes confirmed changes through a draft |
 | `typo3/cms-scheduler` | `^12.4.11 \|\| ^13.4.1 \|\| ^14.3.0` | Required. The session auto-delete command also runs straight from the CLI, but the dependency is hard |
 | `typo3/cms-reports` | `^12.4.11 \|\| ^13.4.1 \|\| ^14.3.0` | Required; the Reports module shows the *ChEddi Environment* check |
@@ -228,12 +230,22 @@ Then in the TYPO3 backend:
 3. Make sure each BE group also holds at least one chat model under **ChEddi Models**
    (`tx_cheddi_models:<Model>`: `OpenAiLuna`, `IonosQwen35`, `IonosQwen38`, `ClaudeHaiku55`,
    `ClaudeSonnet55`; in GDPR mode only `IonosQwen35` and `IonosQwen38`); otherwise the model
-   dropdown is empty and the input area shows a hint.
+   dropdown is empty and the input area shows a hint. Own models added in AI Suite (BYOM) whose
+   booking includes chat are offered with the single key `Byom`, but only models stored on the root
+   page (page 0), not those in a site folder; in GDPR mode only those whose
+   booking is marked as GDPR-compliant. A chat turn on such a model spends no credits; what the chat
+   does through tools is billed as usual. `searchWeb` costs credits per search, because an own model
+   has no web search of its own, the generate and translate tools cost credits unless they run on an
+   own model as well, and the audits always do.
 4. Grant the ChEddi features the chat may use for that group (see *Permissions & security model*).
    They are independent of the AI Suite features: a group may translate in the AI Suite and not in
    the chat, or the other way round.
 5. Optionally grant `tx_cheddi_features:enable_web_research` to groups that may use the
    experimental web research (see *Limitations*).
+
+Instead of steps 2 to 5, an admin can use the ChEddi step of the AI Suite **Setup**: it sets these
+permissions for the user group the Setup manages. Its preset *Everything* includes the web research;
+choose *Custom* to leave it out.
 
 Updating from a version that kept these permissions under *AI Suite Features* and *AI Suite
 Models*: run the upgrade wizard `cheddiSeparatePermissions` (`vendor/bin/typo3 upgrade:run
@@ -289,7 +301,8 @@ Reading and writing records need no flag beyond the chat itself, as over MCP.
    again when a tool runs. The chat-only tools are gated by the web research flag and file-mount
    checks instead.
 3. **Models inside a tool** stay with the AI Suite: a translation, image or metadata tool may use
-   only the models the group holds under **AI Suite Models**.
+   only the models the group holds under **AI Suite Models**. For own models that means `Byom` in
+   each list: `tx_cheddi_models:Byom` for the chat, `tx_aisuite_models:Byom` for the tools.
 
 Tool calls run with the scopes this policy grants; admins hold every permission, as everywhere in
 the backend.
@@ -360,11 +373,14 @@ only ever served to the backend user it belongs to.
 
 Validation errors and permission denials use `4xx` with `{ "error": { "message": ... } }`. A
 `chatErrorCode`, which the drawer maps to a translated message, comes with a malformed request
-(`400`, `badRequest`), a missing feature flag (`403`, `featureDisabled`) and a rejected model
-(`403`, `modelNotChat`, `modelNotPermitted`, `gdprModelBlocked` or `missingAiModelApiKey`). Without
-a code: the upload and workspace review routes answer `400` on a malformed request, `403` for a
-missing upload folder, a missing feature flag or a refused publish/discard, `404` for an unknown
-session, download or workspace review session, `409` on publish/discard without workspaces,
+(`400`, `badRequest`), a missing feature flag (`403`, `featureDisabled`), a rejected model
+(`403`, `modelNotChat`, `modelNotPermitted`, `gdprModelBlocked` or `missingAiModelApiKey`) and an
+unknown session on load, rename or delete (`404`, `sessionNotFound`). The open-item routes carry
+codes as well: `openItemNotFound` (`404`), `fixModelNotAllowed` (`403`), `fixNoContent` and
+`fixEmptyValue` (`422`), `fixChangedMeanwhile` (`409`), `fixWriteFailed` (`500`) and `fixServerError`
+(`502`). Without a code: the upload and workspace review routes answer `400` on a malformed request,
+`403` for a missing upload folder, a missing feature flag or a refused publish/discard, `404` for an
+unknown download or workspace review session, `409` on publish/discard without workspaces,
 `413` / `415` for an oversized or unsupported attachment, `429` when the upload limit of the
 session is hit (`rateLimited`), and `500` when an upload cannot be stored.
 
@@ -420,7 +436,8 @@ attachment deletion in application code.
 
 ChEddi also adds the column `sys_workspace.tx_cheddi_owner`: the backend user a ChEddi draft workspace was
 created for, `0` on every other workspace. The workspace is found by this column, so renaming it in
-the workspace module keeps it in use.
+the workspace module keeps it in use. It also adds the `chat*` columns of `be_groups` behind the *ChEddi*
+tab (see *Per backend group*).
 
 ## Session retention
 
@@ -487,9 +504,11 @@ against the user's field and language rights.
 
 Suggestions are offered to groups without that link where a check reports an empty plain text field or the alternative text, title or
 description of an image. Text is written by the model selected for the chat, images by the GDPR vision model in GDPR
-mode and by the other vision model otherwise, each only with the group's model permission. The suggestion comes from
+mode and by the other vision model otherwise, each only with the group's model permission; an own model
+applies to text only. The suggestion comes from
 the page as visitors see it, in the record's language, or from the image, and follows the page's editorial rules.
-Each suggestion costs credits by tokens; the button names the model and an estimate. *Accept selected* writes like
+Each suggestion costs credits by tokens unless the chat model is an own model; the button names the model and an
+estimate. *Accept selected* writes like
 ChEddi does in the chat, into the draft workspace unless the write mode is live, marks the value as AI-generated, and
 refuses when someone changed the field meanwhile. In live mode it asks for a second click.
 
@@ -509,7 +528,7 @@ It is picked up through the interface; it must not call a model or write to the 
 
 ## Configuration
 
-Extension configuration (`ext_conf_template.txt`):
+Extension configuration (`ext_conf_template.txt`). Admins can set `chatForceGdpa` and `chatWriteMode`, and the ChEddi features and models of the backend user group, in a step of the AI Suite **Setup** area as well.
 
 | Key | Default | Description |
 |---|---|---|

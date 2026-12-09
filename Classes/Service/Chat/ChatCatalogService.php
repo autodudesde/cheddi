@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace AutoDudes\Cheddi\Service\Chat;
 
 use AutoDudes\AiSuite\Factory\SettingsFactory;
+use AutoDudes\AiSuite\Service\ByomModelService;
 use AutoDudes\AiSuite\Service\LocalizationService;
 use AutoDudes\AiSuite\Service\ModelService;
 use AutoDudes\AiSuite\Service\PromptTemplateService;
@@ -28,6 +29,7 @@ class ChatCatalogService
         private readonly GdprModelPolicy $gdprModelPolicy,
         private readonly ChatModelPolicy $modelPolicy,
         private readonly ChatServerCapabilityService $capabilityService,
+        private readonly ByomModelService $byomModelService,
         private readonly ChatOrientationService $orientationService,
         private readonly PromptTemplateService $promptTemplateService,
         private readonly LocalizationService $localizationService,
@@ -56,6 +58,19 @@ class ChatCatalogService
                 'label' => $this->modelLabel((string) $modelName),
                 'creditsPerMillion' => (int) ($rates[$modelName] ?? 0),
                 'isGdpr' => $this->gdprModelPolicy->isCompliant((string) $modelName),
+            ];
+        }
+
+        $byomModels = $this->byomModelService->chatModels($this->capabilityService->get()['byomBookings'] ?? []);
+        foreach ($byomModels as $modelName => $byomModel) {
+            if (null !== $this->modelPolicy->reasonForByom($modelName, $extConf)) {
+                continue;
+            }
+            $available[] = [
+                'name' => $modelName,
+                'label' => '' !== $byomModel['label'] ? $byomModel['label'] : $modelName,
+                'creditsPerMillion' => 0,
+                'isGdpr' => $byomModel['gdprCompliant'],
             ];
         }
 

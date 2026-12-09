@@ -30,6 +30,9 @@
             <trans-unit id="cheddi.permissions.modelClaudeSonnet55">
                 <source>ChEddi model: Claude Sonnet 5.5</source>
             </trans-unit>
+            <trans-unit id="cheddi.permissions.modelByom">
+                <source>ChEddi model: own AI models (Bring your own model)</source>
+            </trans-unit>
             <trans-unit id="cheddi.permissions.modelChatDescription">
                 <source>Allow backend users of this group to select this chat model in ChEddi.</source>
             </trans-unit>

@@ -8,6 +8,26 @@ Security fixes are listed under **Security** and published as
 [GitHub security advisories](https://github.com/autodudesde/cheddi/security/advisories); see
 [SECURITY.md](SECURITY.md) for supported versions and how to report a vulnerability.
 
+## [0.7.0] - 2026-12-09
+
+### Added
+
+- Prepared own models in the chat: "Bring your own model" records of the AI Suite whose booking covers chat appear in the model selection, behind a new model permission. They can also be used for the field suggestions of open items.
+- Added a ChEddi step to the AI Suite setup wizard: activate ChEddi for a user group, choose where chat content may be processed and how changes arrive, and select features and models.
+
+### Fixed
+
+- Fixed field values in the confirmation preview becoming unreadable next to long labels.
+
+### Security
+
+- Updated DOMPurify to 3.5.1 (security advisory).
+
+### Upgrade notes
+
+- Please clear all caches after updating.
+- Requires AI Suite 12.28.0, 13.22.0 or 14.10.0 and AI Suite MCP 0.14.0.
+
 ## [0.6.1] - 2026-11-27
 
 ### Added

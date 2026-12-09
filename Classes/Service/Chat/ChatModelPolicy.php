@@ -16,7 +16,9 @@ namespace AutoDudes\Cheddi\Service\Chat;
 
 use AutoDudes\AiSuite\Factory\SettingsFactory;
 use AutoDudes\AiSuite\Service\BackendUserService;
+use AutoDudes\AiSuite\Service\ByomModelService;
 use AutoDudes\AiSuite\Service\ModelService;
+use AutoDudes\AiSuite\Utility\ByomIdentifierUtility;
 use AutoDudes\Cheddi\Enumeration\CheddiPermissionEnumeration;
 
 class ChatModelPolicy
@@ -32,6 +34,7 @@ class ChatModelPolicy
         private readonly GdprModelPolicy $gdprModelPolicy,
         private readonly BackendUserService $backendUserService,
         private readonly ChatServerCapabilityService $capabilityService,
+        private readonly ByomModelService $byomModelService,
     ) {}
 
     public function reasonNotSelectable(string $model): ?string
@@ -41,6 +44,9 @@ class ChatModelPolicy
         }
 
         $extConf = $this->settingsFactory->mergeExtConfAndUserGroupSettings();
+        if (ByomIdentifierUtility::isByom($model)) {
+            return $this->reasonForByom($model, $extConf);
+        }
         $keyMap = $this->modelService->fetchKeysByModelType($extConf, ['chat'])[$model] ?? null;
 
         return $this->reasonFor($model, $keyMap, $extConf);
@@ -63,6 +69,25 @@ class ChatModelPolicy
         }
         if ($this->capabilityService->get()['byok'] && !$this->hasApiKey($keyMap)) {
             return self::REASON_MISSING_KEY;
+        }
+
+        return null;
+    }
+
+    /**
+     * @param array<string, mixed> $extConf
+     */
+    public function reasonForByom(string $model, array $extConf): ?string
+    {
+        $byomModel = $this->byomModelService->chatModels($this->capabilityService->get()['byomBookings'] ?? [])[$model] ?? null;
+        if (null === $byomModel) {
+            return self::REASON_NOT_CHAT;
+        }
+        if (!$this->backendUserService->checkPermissions(CheddiPermissionEnumeration::model($model))) {
+            return self::REASON_NOT_PERMITTED;
+        }
+        if ($this->gdprModelPolicy->isForced($extConf) && !$byomModel['gdprCompliant']) {
+            return self::REASON_GDPR_BLOCKED;
         }
 
         return null;

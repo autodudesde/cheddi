@@ -12,6 +12,7 @@
             <trans-unit id="cheddi.permissions.modelIonosQwen38"><source>ChEddi model: IONOS Qwen3.8-27B</source><target>ChEddi-Modell: IONOS Qwen3.8-27B</target></trans-unit>
             <trans-unit id="cheddi.permissions.modelClaudeHaiku55"><source>ChEddi model: Claude Haiku 5.5</source><target>ChEddi-Modell: Claude Haiku 5.5</target></trans-unit>
             <trans-unit id="cheddi.permissions.modelClaudeSonnet55"><source>ChEddi model: Claude Sonnet 5.5</source><target>ChEddi-Modell: Claude Sonnet 5.5</target></trans-unit>
+            <trans-unit id="cheddi.permissions.modelByom"><source>ChEddi model: own AI models (Bring your own model)</source><target>ChEddi-Modell: eigene KI-Modelle (Bring your own model)</target></trans-unit>
             <trans-unit id="cheddi.permissions.modelChatDescription"><source>Allow backend users of this group to select this chat model in ChEddi.</source><target>Erlaubt Backend-Benutzern dieser Gruppe, dieses Chat-Modell in ChEddi auszuwählen.</target></trans-unit>
             <trans-unit id="cheddi.permissions.headerFeatures"><source>ChEddi Features</source><target>ChEddi-Funktionen</target></trans-unit>
             <trans-unit id="cheddi.permissions.headerModels"><source>ChEddi Models</source><target>ChEddi-Modelle</target></trans-unit>
